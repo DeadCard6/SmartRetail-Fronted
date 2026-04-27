@@ -1,14 +1,11 @@
-import { Zap, Bell, BarChart3, ArrowRight } from 'lucide-react'; 
-import type { Page } from '../App'; // Importamos el tipo Page que definimos en App
+import { Zap, Bell, BarChart3 } from 'lucide-react'; 
 import '../css/HomeStyle.css';
 
 // 1. Definimos qué props recibe el Home
-interface HomeProps {
-  onNavigate: (page: Page) => void;
-}
+
 
 // 2. Le decimos al componente que use esas props
-const Home = ({ onNavigate }: HomeProps) => { 
+const Home = () => { 
   const stats = [
     { label: 'Reducción de tiempo', value: '35%', detail: 'En procesos de conteo manual' },
     { label: 'Precisión IA', value: '92%', detail: 'En detección de productos' },
@@ -27,16 +24,6 @@ const Home = ({ onNavigate }: HomeProps) => {
             Automatizamos el control de stock en tiempo real mediante visión por computadora 
             y cámaras de bajo costo. Precisión y eficiencia para el retail moderno.
           </p>
-          <div className="hero-btns">
-            {/* 3. Ahora onNavigate ya existe y funcionará aquí */}
-            <button 
-              className="btn-primary" 
-              onClick={() => onNavigate('dashboard')}
-            >
-              Comenzar ahora <ArrowRight size={18} />
-            </button>
-            <button className="btn-secondary">Estudio de viabilidad</button>
-          </div>
         </div>
       </section>
 
