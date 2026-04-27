@@ -1,0 +1,347 @@
+.dashboard-wrapper {
+  padding: 2rem 4rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.dash-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.dash-header p { color: rgba(255, 255, 255, 0.5); }
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(100, 108, 255, 0.1);
+  color: #646cff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 108, 255, 0.2);
+  transition: 0.3s;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+}
+
+.dash-card {
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 2rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.card-header h2 { font-size: 1.2rem; font-weight: 600; }
+
+/* Tabla de Stock */
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stock-table th {
+  text-align: left;
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stock-table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-pill.ok    { background: #22c55e20; color: #22c55e; }
+.status-pill.low   { background: #f59e0b20; color: #f59e0b; }
+.status-pill.empty { background: #ff464620; color: #ff4646; }
+/* Barra Lateral */
+.dash-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.alert-item.error { border-left: 3px solid #ef4444; }
+.alert-item.info { border-left: 3px solid #646cff; }
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-stat .label { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+.mini-stat .value { font-size: 1.5rem; font-weight: 700; color: #646cff; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  font-size: 13px;
+  color: #888;
+}
+
+.rol-badge {
+  background: #646cff20;
+  color: #646cff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #ff464640;
+  color: #ff4646;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #ff464615;
+}
+
+/* Botón crear usuario */
+.crear-usuario-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #646cff20;
+  border: 1px solid #646cff40;
+  color: #646cff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.crear-usuario-btn:hover { background: #646cff35; }
+
+/* Overlay del modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* Tarjeta del modal */
+.modal-card {
+  background: var(--color-background-primary, #1a1a2e);
+  border: 1px solid #ffffff15;
+  border-radius: 14px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.modal-header h3 { font-size: 18px; font-weight: 600; margin: 0; }
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+}
+.modal-close:hover { color: #fff; background: #ffffff15; }
+
+/* Campos del formulario */
+.modal-form { display: flex; flex-direction: column; gap: 16px; }
+
+.modal-field { display: flex; flex-direction: column; gap: 6px; }
+.modal-field label { font-size: 13px; color: #888; }
+.modal-field input,
+.modal-field select {
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+.modal-field input:focus,
+.modal-field select:focus { border-color: #646cff; }
+
+/* Mensajes */
+.modal-error { background: #ff464618; border: 1px solid #ff464640; color: #ff4646; padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+.modal-exito { background: #22c55e18; border: 1px solid #22c55e40; color: #22c55e; padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+
+/* Botones del modal */
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+
+.modal-cancel {
+  background: transparent;
+  border: 1px solid #ffffff20;
+  color: #888;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.modal-cancel:hover { background: #ffffff10; }
+
+.modal-submit {
+  background: #646cff;
+  border: none;
+  color: #fff;
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-submit:hover    { background: #535bf2; }
+.modal-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Badge admin en header */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #7F77DD;
+  margin-bottom: 4px;
+}
+
+/* Tarjetas de resumen admin */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.admin-stat-card {
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-text-secondary);
+}
+.admin-stat-card.warn { border-color: #ff464630; color: #ff4646; }
+.stat-num   { display: block; font-size: 28px; font-weight: 600; color: var(--color-text-primary); line-height: 1; }
+.stat-label { display: block; font-size: 12px; margin-top: 4px; }
+
+/* Tabs admin */
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+.admin-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.admin-tab.active {
+  color: #646cff;
+  border-bottom-color: #646cff;
+}
+
+/* Tag de cliente en tabla global */
+.client-tag {
+  background: #646cff18;
+  color: #646cff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Nombre cliente en alertas */
+.alert-client {
+  font-size: 11px;
+  color: #646cff;
+  font-weight: 500;
+}
+
+/* Botón desactivar usuario */
+.btn-desactivar {
+  background: transparent;
+  border: 1px solid #ff464640;
+  color: #ff4646;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn-desactivar:hover { background: #ff464615; }
+
+/* Rol badge variantes */
+.rol-badge.admin  { background: #7F77DD20; color: #7F77DD; }
+.rol-badge.viewer { background: #1D9E7520; color: #1D9E75; }

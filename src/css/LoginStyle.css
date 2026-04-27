@@ -125,3 +125,13 @@
   font-weight: 600;
   margin-left: 5px;
 }
+
+.login-error {
+  background: #ff464618;
+  border: 1px solid #ff464640;
+  color: #ff4646;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}

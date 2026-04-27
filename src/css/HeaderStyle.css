@@ -74,3 +74,18 @@
 .login-btn:active {
   transform: translateY(0);
 }
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #ff464640;
+  color: #ff4646;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #ff464615;
+}

@@ -1,4 +1,5 @@
 import type { Page } from '../App';
+import { logout } from '../services/api';
 import '../css/HeaderStyle.css';
 
 interface HeaderProps {
@@ -7,6 +8,13 @@ interface HeaderProps {
 }
 
 export const Header = ({ currentPage, onNavigate }: HeaderProps) => {
+  const estaAutenticado = currentPage === 'dashboard';
+
+  const handleLogout = () => {
+    logout();
+    onNavigate('home');
+  };
+
   return (
     <header className="header">
       <div className="header-container">
@@ -14,23 +22,19 @@ export const Header = ({ currentPage, onNavigate }: HeaderProps) => {
           Smart<span>Retail</span>
         </div>
 
-        <nav className="nav">
-          <button
-            className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
-            onClick={() => onNavigate('home')}
-          >
-            Home
-          </button>
-          <button className="nav-link">Información</button>
-        </nav>
-
         <div className="actions">
-          <button
-            className="login-btn"
-            onClick={() => onNavigate('login')}
-          >
-            Iniciar sesión
-          </button>
+          {estaAutenticado ? (
+            <button className="logout-btn" onClick={handleLogout}>
+              Cerrar sesión
+            </button>
+          ) : (
+            <button
+              className="login-btn"
+              onClick={() => onNavigate('login')}
+            >
+              Iniciar sesión
+            </button>
+          )}
         </div>
       </div>
     </header>
